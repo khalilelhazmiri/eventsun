@@ -14,3 +14,7 @@ backend/config/jwt/*.pem
 # OS
 .DS_Store
 Thumbs.db
+
+# IDE
+.idea
+.vscode
