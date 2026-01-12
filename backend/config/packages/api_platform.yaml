@@ -1,7 +1,31 @@
 api_platform:
-    title: Hello API Platform
-    version: 1.0.0
+    title: 'Eventsun API'
+    description: 'API for the Eventsun event ticketing and QR check-in platform'
+    version: '1.0.0'
+
+    # Make API stateless (JWT friendly)
     defaults:
         stateless: true
-        cache_headers:
-            vary: ['Content-Type', 'Authorization', 'Origin']
+        pagination_enabled: true
+        pagination_items_per_page: 10
+        normalization_context:
+            skip_null_values: true
+
+    # Tell API Platform where your Doctrine entities live
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Entity'
+
+    # Enable JSON and OpenAPI
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+        openapi_json: ['application/vnd.openapi+json']
+
+    docs_formats:
+        jsonld: ['application/ld+json']
+        jsonopenapi: ['application/vnd.openapi+json']
+        html: ['text/html']
+
+    enable_swagger_ui: true
+    enable_re_doc: true

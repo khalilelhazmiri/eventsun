@@ -14,8 +14,8 @@ services:
 
   backend:
     build:
-      context: ./backend
-      dockerfile: ./docker/php/Dockerfile
+      context: .
+      dockerfile: docker/php/Dockerfile
     container_name: eventsun_api
     volumes:
       - ./backend:/var/www/html
