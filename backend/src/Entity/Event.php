@@ -11,6 +11,8 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+
+
 #[ORM\Entity(repositoryClass: EventRepository::class)]
 #[ApiResource (operations: [
     new Get(),
@@ -47,6 +49,9 @@ class Event
      */
     #[ORM\OneToMany(targetEntity: TicketType::class, mappedBy: 'event')]
     private Collection $ticketTypes;
+
+    #[ORM\ManyToOne(inversedBy: 'events')]
+    private ?User $organizer = null;
 
     public function __construct()
     {
@@ -156,6 +161,18 @@ class Event
                 $ticketType->setEvent(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getOrganizer(): ?User
+    {
+        return $this->organizer;
+    }
+
+    public function setOrganizer(?User $organizer): static
+    {
+        $this->organizer = $organizer;
 
         return $this;
     }

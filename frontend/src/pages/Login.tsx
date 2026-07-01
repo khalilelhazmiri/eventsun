@@ -1,5 +1,19 @@
 import {useState} from "react";
 import * as React from "react";
+import {Button} from "@/components/ui/button.tsx";
+import {
+    Card,
+    CardAction,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle
+} from "@/components/ui/card.tsx";
+import {Label} from "@radix-ui/react-label";
+import {Input} from "@/components/ui/input.tsx";
+import {Alert, AlertDescription, AlertTitle} from "@/components/ui/alert.tsx";
+import {AlertCircleIcon} from "lucide-react";
 
 export default function Login() {
     const [email, setEmail] = useState("");
@@ -35,33 +49,81 @@ export default function Login() {
     }
 
     return (
-        <div style={{maxWidth: 400, margin: "100px auto"}}>
-            <h2>Eventsun Login</h2>
+        <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Card Title</CardTitle>
+                        <CardDescription>Card Description</CardDescription>
+                        <CardAction>Card Action</CardAction>
+                    </CardHeader>
+                    <CardContent>
+                        <p>Card Content</p>
+                    </CardContent>
+                    <CardFooter>
+                        <p>Card Footer</p>
+                    </CardFooter>
+                </Card>
+                <Card className="w-full max-w-md">
+                    <CardHeader>
+                        <CardTitle>Login to your account</CardTitle>
+                        <CardDescription>
+                            Enter your email below to login to your account
+                        </CardDescription>
+                        <CardAction>
+                            <Button variant="link">Sign Up</Button>
+                        </CardAction>
+                    </CardHeader>
+                    <form onSubmit={submit}>
+                        <CardContent className="pb-8">
 
-            <form onSubmit={submit}>
-                <input
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
+                            <div className="flex flex-col gap-6">
+                                <div className="grid w-full items-center gap-3">
+                                    <Label htmlFor="email">Email</Label>
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        value={email}
+                                        placeholder="m@example.com"
+                                    />
+                                </div>
+                                <div className="grid gap-2">
+                                    <div className="flex items-center">
+                                        <Label htmlFor="password">Password</Label>
+                                        <a
+                                            href="#"
+                                            className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                                        >
+                                            Forgot your password?
+                                        </a>
+                                    </div>
+                                    <Input id="password" type="password" value={password}
+                                           placeholder={"Enter your password"}/>
+                                </div>
+                            </div>
 
-                <br/><br/>
+                        </CardContent>
+                        <CardFooter className="flex-col gap-2">
+                            <Button type="submit" className="w-full" disabled={loading}>
+                                {loading ? "Loading..." : "Login"}
+                            </Button>
+                            <Button variant="outline" className="w-full">
+                                Login with Google
+                            </Button>
+                            {error &&
+                                <Alert variant="destructive">
+                                    <AlertCircleIcon/>
+                                    <AlertTitle>{error}</AlertTitle>
+                                    <AlertDescription>
+                                        <p>Please verify your email and password and try again.</p>
+                                    </AlertDescription>
+                                </Alert>
+                            }
+                        </CardFooter>
+                    </form>
+                </Card>
+            </div>
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-
-                <br/><br/>
-
-                <button disabled={loading}>
-                    {loading ? "Loading..." : "Login"}
-                </button>
-
-                {error && <p style={{color: "red"}}>{error}</p>}
-            </form>
         </div>
     );
 }

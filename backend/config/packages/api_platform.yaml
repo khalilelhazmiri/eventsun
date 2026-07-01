@@ -3,7 +3,6 @@ api_platform:
     description: 'API for the Eventsun event ticketing and QR check-in platform'
     version: '1.0.0'
 
-    # Make API stateless (JWT friendly)
     defaults:
         stateless: true
         pagination_enabled: true
@@ -11,16 +10,14 @@ api_platform:
         normalization_context:
             skip_null_values: true
 
-    # Tell API Platform where your Doctrine entities live
     mapping:
         paths:
             - '%kernel.project_dir%/src/Entity'
 
-    # Enable JSON and OpenAPI
     formats:
         jsonld: ['application/ld+json']
         json: ['application/json']
-        openapi_json: ['application/vnd.openapi+json']
+        html: ['text/html']
 
     docs_formats:
         jsonld: ['application/ld+json']
