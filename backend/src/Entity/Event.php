@@ -137,7 +137,7 @@ class Event
 
     public function setStartDate(\DateTimeImmutable $startDate): static
     {
-        $this->startDate = $startDate;
+        $this->startDate = $startDate->setTimezone(new \DateTimeZone('UTC'));
 
         return $this;
     }
@@ -149,7 +149,7 @@ class Event
 
     public function setEndDate(\DateTimeImmutable $endDate): static
     {
-        $this->endDate = $endDate;
+        $this->endDate = $endDate->setTimezone(new \DateTimeZone('UTC'));
 
         return $this;
     }

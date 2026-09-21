@@ -33,6 +33,16 @@ final class EventApiTest extends ApiTestCase
         self::assertSame($organizer->getId(), $event['organizerId']);
     }
 
+    public function testDatesRoundTripAsTheSameInstant(): void
+    {
+        $organizer = $this->createUser('org@example.com', true);
+        $created = $this->request('POST', '/api/events', ['title' => 'T', 'description' => 'D', 'location' => 'L', 'startDate' => '2030-05-01T20:00:00+02:00', 'endDate' => '2030-05-01T23:00:00+02:00'], $organizer, self::LD);
+        $this->em->clear();
+
+        $read = $this->request('GET', '/api/events/'.$created['id']);
+        self::assertEquals(new \DateTimeImmutable('2030-05-01T18:00:00Z'), new \DateTimeImmutable($read['startDate']));
+    }
+
     public function testEventMustEndAfterItStarts(): void
     {
         $this->request('POST', '/api/events', ['title' => 'T', 'description' => 'D', 'location' => 'L', 'startDate' => '2030-05-01T20:00:00+00:00', 'endDate' => '2030-05-01T19:00:00+00:00'], $this->createUser('org@example.com', true), self::LD);
