@@ -118,7 +118,6 @@ export default function AppLayout() {
           <div className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <Link to="/" className="hover:text-foreground">Explore events</Link>
             <Link to="/register" className="hover:text-foreground">Host an event</Link>
-            <a href="/api/docs" className="hover:text-foreground">API docs</a>
           </div>
         </div>
         <div className="text-muted-foreground mx-auto max-w-6xl px-4 pb-8 text-xs">
