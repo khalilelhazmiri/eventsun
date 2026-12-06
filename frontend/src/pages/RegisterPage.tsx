@@ -75,7 +75,7 @@ export default function RegisterPage() {
           })}
         </div>
         <Field id="fullName" label="Full name" error={fieldErrors.fullName}>
-          <Input id="fullName" autoComplete="name" required value={form.fullName} onChange={set("fullName")} placeholder="Amina El Idrissi" />
+          <Input id="fullName" autoComplete="name" required value={form.fullName} onChange={set("fullName")} placeholder="Full Name" />
         </Field>
         <Field id="email" label="Email" error={fieldErrors.email}>
           <Input id="email" type="email" autoComplete="email" required value={form.email} onChange={set("email")} placeholder="you@example.com" />
