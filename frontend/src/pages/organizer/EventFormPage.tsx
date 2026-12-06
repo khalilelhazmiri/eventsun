@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, Trash2 } from "lucide-react"
-import { ErrorAlert, Field, PageHeader, Spinner } from "@/components/common"
+import { Plus, Ticket, Trash2 } from "lucide-react"
+import { BackLink, ErrorAlert, Field, PageHeader, Spinner } from "@/components/common"
+import { EventCover } from "@/components/EventCard"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -91,14 +92,11 @@ export default function EventFormPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
-        <Link to="/organizer">
-          <ArrowLeft /> Dashboard
-        </Link>
-      </Button>
+      <BackLink to="/organizer">Dashboard</BackLink>
       <PageHeader
-        title={isEdit ? "Edit event" : "New event"}
-        description={isEdit ? event?.title : "Start with the basics — you'll add ticket types next."}
+        eyebrow={isEdit ? "Edit event" : "New event"}
+        title={isEdit ? (event?.title ?? "Edit event") : "Create an event"}
+        description={isEdit ? "Update the details or manage ticket types below." : "Start with the basics — you'll add ticket types next."}
         actions={
           event && (
             <Button variant="outline" asChild>
@@ -108,8 +106,9 @@ export default function EventFormPage() {
         }
       />
 
-      <Card>
-        <form onSubmit={submit}>
+      <Card className="overflow-hidden pt-0">
+        {event && <EventCover id={event.id} className="h-24" />}
+        <form onSubmit={submit} className={event ? "" : "pt-6"}>
           <CardContent className="grid gap-5">
             <Field id="title" label="Title" error={fieldErrors.title}>
               <Input id="title" required maxLength={255} value={form.title} onChange={set("title")} />
@@ -130,7 +129,7 @@ export default function EventFormPage() {
             </div>
             <ErrorAlert error={error} />
           </CardContent>
-          <CardFooter className="mt-6 justify-between">
+          <CardFooter className="bg-muted/30 mt-6 justify-between border-t pt-6">
             {isEdit ? (
               <Button type="button" variant="ghost" className="text-destructive" onClick={remove}>
                 <Trash2 /> Delete event
@@ -138,7 +137,7 @@ export default function EventFormPage() {
             ) : (
               <span />
             )}
-            <Button type="submit" disabled={saving}>
+            <Button type="submit" variant="gradient" disabled={saving}>
               {saving ? "Saving…" : isEdit ? "Save changes" : "Create event"}
             </Button>
           </CardFooter>
@@ -189,12 +188,14 @@ function TicketTypesEditor({ event, onChange }: { event: EventItem; onChange: ()
   return (
     <Card className="mt-8">
       <CardHeader>
-        <CardTitle>Ticket types</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <Ticket className="text-primary size-5" /> Ticket types
+        </CardTitle>
         <CardDescription>Set a price of 0 for free tickets. Capacity can grow anytime but never below what's sold.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         {event.ticketTypes.map((type: TicketType) => (
-          <div key={type.id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3">
+          <div key={type.id} className="bg-muted/30 flex flex-wrap items-center gap-3 rounded-2xl border p-3 pl-4">
             <div className="min-w-40 flex-1">
               <div className="font-medium">{type.name}</div>
               <div className="text-muted-foreground text-xs">
@@ -229,7 +230,7 @@ function TicketTypesEditor({ event, onChange }: { event: EventItem; onChange: ()
           </div>
         ))}
 
-        <form onSubmit={add} className="grid gap-3 rounded-lg border border-dashed p-3 sm:grid-cols-[1fr_120px_120px_auto] sm:items-end">
+        <form onSubmit={add} className="grid gap-3 rounded-2xl border-2 border-dashed p-4 sm:grid-cols-[1fr_120px_120px_auto] sm:items-end">
           <Field id="tt-name" label="Name">
             <Input id="tt-name" required placeholder="General admission" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
           </Field>
@@ -239,8 +240,8 @@ function TicketTypesEditor({ event, onChange }: { event: EventItem; onChange: ()
           <Field id="tt-qty" label="Capacity">
             <Input id="tt-qty" type="number" min={1} required value={draft.quantity} onChange={(e) => setDraft({ ...draft, quantity: e.target.value })} />
           </Field>
-          <Button type="submit" disabled={busy}>
-            Add
+          <Button type="submit" disabled={busy} className="h-11">
+            <Plus /> Add
           </Button>
         </form>
         <ErrorAlert error={error} />

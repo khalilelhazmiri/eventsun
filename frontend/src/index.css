@@ -1,9 +1,18 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/bricolage-grotesque";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, sans-serif;
+  --color-brand-2: var(--brand-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -45,26 +54,29 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.004 75);
+  --foreground: oklch(0.18 0.012 50);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
+  --card-foreground: oklch(0.18 0.012 50);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.66 0.19 41);
+  --popover-foreground: oklch(0.18 0.012 50);
+  --primary: oklch(0.67 0.2 38);
   --primary-foreground: oklch(0.99 0.01 80);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.75 0.15 50);
-  --chart-1: oklch(0.646 0.222 41.116);
+  --brand-2: oklch(0.62 0.22 350);
+  --secondary: oklch(0.955 0.008 70);
+  --secondary-foreground: oklch(0.25 0.015 50);
+  --muted: oklch(0.955 0.008 70);
+  --muted-foreground: oklch(0.52 0.015 55);
+  --accent: oklch(0.95 0.025 55);
+  --accent-foreground: oklch(0.3 0.06 40);
+  --destructive: oklch(0.58 0.22 25);
+  --success: oklch(0.62 0.15 155);
+  --warning: oklch(0.75 0.16 75);
+  --border: oklch(0.91 0.008 70);
+  --input: oklch(0.89 0.01 70);
+  --ring: oklch(0.7 0.17 40);
+  --chart-1: oklch(0.67 0.2 38);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
@@ -80,25 +92,28 @@
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.72 0.18 45);
-  --primary-foreground: oklch(0.2 0.03 40);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --background: oklch(0.155 0.008 50);
+  --foreground: oklch(0.97 0.005 75);
+  --card: oklch(0.2 0.01 50);
+  --card-foreground: oklch(0.97 0.005 75);
+  --popover: oklch(0.2 0.01 50);
+  --popover-foreground: oklch(0.97 0.005 75);
+  --primary: oklch(0.72 0.19 42);
+  --primary-foreground: oklch(0.18 0.03 40);
+  --brand-2: oklch(0.68 0.21 350);
+  --secondary: oklch(0.26 0.012 50);
+  --secondary-foreground: oklch(0.97 0.005 75);
+  --muted: oklch(0.25 0.01 50);
+  --muted-foreground: oklch(0.7 0.015 60);
+  --accent: oklch(0.28 0.03 45);
+  --accent-foreground: oklch(0.97 0.005 75);
+  --destructive: oklch(0.68 0.19 22);
+  --success: oklch(0.72 0.15 155);
+  --warning: oklch(0.8 0.15 75);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.19 42 / 60%);
+  --chart-1: oklch(0.72 0.19 42);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
@@ -117,7 +132,66 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    @apply scroll-smooth;
+    color-scheme: light;
   }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-primary/25;
+  }
+}
+
+/* Brand gradient text */
+@utility text-gradient {
+  @apply from-primary to-brand-2 bg-gradient-to-r bg-clip-text text-transparent;
+}
+
+/* Frosted surface for floating chrome */
+@utility glass {
+  @apply bg-background/70 border-border/60 border backdrop-blur-xl backdrop-saturate-150;
+}
+
+/* Faint dotted grid used behind hero sections */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Film-grain overlay on generated cover art */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -4%, 0) scale(1.06); }
+}
+
+@utility animate-float {
+  animation: float 14s ease-in-out infinite;
+}
+
+@keyframes scan-line {
+  0% { top: 8%; }
+  50% { top: 88%; }
+  100% { top: 8%; }
+}
+
+@utility animate-scan {
+  animation: scan-line 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-scan { animation: none; }
 }

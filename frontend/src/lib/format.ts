@@ -32,3 +32,17 @@ export function toLocalInput(iso: string): string {
   const pad = (n: number) => String(n).padStart(2, "0")
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
+
+const dayShort = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" })
+
+/** "Sat, 14 Dec · 20:00" */
+export const formatTime = (iso: string) => `${dayShort.format(new Date(iso))} · ${time.format(new Date(iso))}`
+
+/** Human countdown such as "in 3 days" / "tomorrow" / "today". */
+export function relativeDay(iso: string, now = Date.now()): string {
+  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" })
+  const startOf = (t: number) => new Date(new Date(t).toDateString()).getTime()
+  const days = Math.round((startOf(new Date(iso).getTime()) - startOf(now)) / 86_400_000)
+  if (Math.abs(days) < 45) return rtf.format(days, "day")
+  return rtf.format(Math.round(days / 30), "month")
+}
