@@ -32,16 +32,6 @@ Built with **Symfony 7.4 + API Platform 4** on the back end and **React 19 + Typ
 - OpenAPI docs at `/api/docs`
 - Functional test suite and GitHub Actions CI
 
-## 📸 Screenshots
-
-<!-- Add your own: docs/screenshots/events.png, ticket.png, dashboard.png, scanner.png -->
-
-| Events | My tickets | Organizer dashboard | Scanner |
-| --- | --- | --- | --- |
-| _add screenshot_ | _add screenshot_ | _add screenshot_ | _add screenshot_ |
-
----
-
 ## 🧱 Architecture
 
 ```
